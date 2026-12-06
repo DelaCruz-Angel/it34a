@@ -58,6 +58,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
 ?>
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -78,20 +79,42 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     <input type="text" name="login" required>
     <br>
     <br>
+
     <label>Password</label>
     <input type="password" name="password" required>
     <br>
+
     <button type="submit">Sign In</button>
 </form>
 
+<!-- Google Sign-In Button: Outside the existing form -->
+<hr>
+
+<a href="<?= BASE_URL ?>/app/auth/google-redirect.php"
+   style="display:inline-block;
+          padding:10px 16px;
+          background:#4285F4;
+          color:#fff;
+          text-decoration:none;
+          border-radius:4px;">
+    Sign in with Google
+</a>
+
+<!-- Show login errors -->
 <?php if ($error !== ''): ?>
     <p>
         <?= htmlspecialchars($error) ?>
     </p>
 <?php endif; ?>
 
+<!-- Show session timeout message -->
 <?php if (isset($_GET['timeout'])): ?>
     <p>Your session has expired due to inactivity. Please log in again.</p>
+<?php endif; ?>
+
+<!-- Show Google OAuth error -->
+<?php if (($_GET['error'] ?? '') === 'oauth'): ?>
+    <p style="color:red;">Google sign-in failed. Please try again.</p>
 <?php endif; ?>
 
 </body>
