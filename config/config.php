@@ -32,7 +32,7 @@ define('GOOGLE_CLIENT_SECRET', $_ENV['GOOGLE_CLIENT_SECRET'] ?? '');
 
 define(
     'GOOGLE_REDIRECT_URI',
-    $_ENV['GOOGLE_REDIRECT_URI'] ?? BASE_URL . '/auth/google-callback.php'
+    $_ENV['GOOGLE_REDIRECT_URI'] ?? BASE_URL . '/app/auth/google-callback.php'
 );
 
 // Temporary variables (remove if not needed)

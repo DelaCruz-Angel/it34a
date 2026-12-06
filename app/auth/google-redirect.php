@@ -1,7 +1,8 @@
 
 <?php
 
-require_once(__DIR__ . '/../config/config.php');
+// Load application configuration
+require_once(__DIR__ . '/../../config/config.php');
 
 // Initialize Google Client
 $client = new Google\Client();

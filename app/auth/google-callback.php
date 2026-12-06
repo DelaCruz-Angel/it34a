@@ -219,18 +219,9 @@ try {
 
 } catch (Throwable $e) {
 
-    // Record the actual error in the PHP error log
-
     error_log('Google OAuth Error: ' . $e->getMessage());
 
-    // Display an error while testing locally
-
-    echo '<h2>Google Sign-in Failed</h2>';
-
-    echo '<p>' .
-        htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') .
-        '</p>';
-
+    header('Location: ' . BASE_URL . '/index.php?error=oauth');
     exit;
 }
 
